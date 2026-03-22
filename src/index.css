@@ -1,0 +1,265 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=IBM+Plex+Mono:ital,wght@0,100..700;1,100..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ⚠️ AGENT MUST REPLACE: These are placeholder colors. You MUST define a custom palette before writing components. */
+    /* The template uses distinctive placeholder colors to force customization - do NOT use these in production! */
+    
+    /* 
+     * EXAMPLE PALETTES (use as inspiration, replace with your own):
+     * 
+     * Modern SaaS (Business/Enterprise):
+     * --primary: 220 10% 20%;        (Charcoal #2D3748)
+     * --accent: 220 10% 30%;         (Lighter charcoal #4A5568)
+     * 
+     * Bold Tech (Startups/Developer Tools):
+     * --primary: 348 83% 47%;        (Crimson #DA1E37)
+     * --accent: 348 83% 57%;         (Lighter crimson #F0213E)
+     * 
+     * Quantum Rose (Creative/Design):
+     * --primary: 330 81% 50%;        (Pink #E6067A)
+     * --accent: 330 81% 70%;         (Lighter pink #F472B6)
+     * 
+     * Rich Forest (Calm/Professional):
+     * --primary: 151 55% 25%;        (Pine #1C6340)
+     * --accent: 151 55% 35%;         (Lighter pine #288C5A)
+     * 
+     * Sunset Warmth (Friendly/Welcoming):
+     * --primary: 24 95% 53%;         (Orange #F97316)
+     * --accent: 24 95% 63%;          (Lighter orange #FB923C)
+     */
+    
+    /* NowPlaying iPod Art — Pastel kawaii palette */
+    --background: 300 60% 97%;      /* very light lavender-pink */
+    --foreground: 300 20% 25%;
+    --card: 0 0% 100%;
+    --card-foreground: 300 20% 25%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 300 20% 25%;
+    --primary: 330 80% 65%;          /* bubblegum pink */
+    --primary-foreground: 0 0% 100%;
+    --secondary: 280 70% 90%;        /* soft lavender */
+    --secondary-foreground: 280 40% 35%;
+    --muted: 300 30% 93%;
+    --muted-foreground: 300 15% 50%;
+    --accent: 190 70% 80%;           /* sky blue */
+    --accent-foreground: 190 50% 25%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 300 30% 88%;
+    --input: 300 30% 88%;
+    --ring: 330 80% 65%;
+
+    /* iPod-specific tokens */
+    --ipod-body: 0 0% 97%;
+    --ipod-chrome: 0 0% 80%;
+    --ipod-screen-bg: 240 30% 15%;
+    --ipod-screen-text: 0 0% 95%;
+    --ipod-wheel: 0 0% 90%;
+    --ipod-wheel-center: 0 0% 97%;
+    --ipod-shadow: 0 0% 0%;
+
+    --chart-1: 24 80% 55%;
+    --chart-2: 200 60% 50%;
+    --chart-3: 150 50% 45%;
+    --chart-4: 280 50% 55%;
+    --chart-5: 40 70% 50%;
+
+    --sidebar: 36 25% 92%;
+    --sidebar-foreground: 0 0% 12%;
+    --sidebar-primary: 0 0% 75%;
+    --sidebar-primary-foreground: 0 0% 10%;
+    --sidebar-accent: 28 40% 85%;
+    --sidebar-accent-foreground: 0 0% 15%;
+    --sidebar-border: 36 15% 82%;
+    --sidebar-ring: 0 0% 60%;
+
+    /* Fonts */
+    --font-sans: DM Sans, sans-serif;
+    --font-serif: Georgia, serif;
+    --font-mono: IBM Plex Mono, monospace;
+
+    /* Shadows */
+    --shadow-2xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+    --shadow-xs: 0px 4px 8px -1px hsl(0 0% 0% / 0.05);
+    --shadow-sm: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 1px 2px -2px hsl(0 0% 0% / 0.10);
+    --shadow: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 1px 2px -2px hsl(0 0% 0% / 0.10);
+    --shadow-md: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 2px 4px -2px hsl(0 0% 0% / 0.10);
+    --shadow-lg: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 4px 6px -2px hsl(0 0% 0% / 0.10);
+    --shadow-xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.10), 0px 8px 10px -2px hsl(0 0% 0% / 0.10);
+    --shadow-2xl: 0px 4px 8px -1px hsl(0 0% 0% / 0.25);
+
+    /* Misc */
+    --tracking-normal: 0em;
+    --spacing: 0.25rem;
+    --radius: 0.5rem;
+  }
+
+  .dark {
+    --background: 0 0% 8%;
+    --foreground: 36 20% 90%;
+    --card: 0 0% 12%;
+    --card-foreground: 36 20% 90%;
+    --popover: 0 0% 12%;
+    --popover-foreground: 36 20% 90%;
+    --primary: 0 0% 70%;
+    --primary-foreground: 0 0% 8%;
+    --secondary: 0 0% 18%;
+    --secondary-foreground: 36 20% 75%;
+    --muted: 0 0% 15%;
+    --muted-foreground: 0 0% 50%;
+    --accent: 0 0% 22%;
+    --accent-foreground: 36 20% 85%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 0 0% 25%;
+    --input: 0 0% 25%;
+    --ring: 0 0% 55%;
+    --chart-1: 24 80% 60%;
+    --chart-2: 200 60% 55%;
+    --chart-3: 150 50% 50%;
+    --chart-4: 280 50% 60%;
+    --chart-5: 40 70% 55%;
+    --sidebar: 0 0% 12%;
+    --sidebar-foreground: 36 20% 90%;
+    --sidebar-primary: 0 0% 70%;
+    --sidebar-primary-foreground: 0 0% 8%;
+    --sidebar-accent: 0 0% 22%;
+    --sidebar-accent-foreground: 36 20% 85%;
+    --sidebar-border: 0 0% 25%;
+    --sidebar-ring: 0 0% 55%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+    letter-spacing: var(--tracking-normal);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out both;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+.animate-spin-slow {
+  animation: spin-slow 3s linear infinite;
+}
+
+@keyframes ticker {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-ticker {
+  animation: ticker 8s linear infinite;
+}
+
+@keyframes ipod-screen-on {
+  from { opacity: 0; filter: brightness(0); }
+  to { opacity: 1; filter: brightness(1); }
+}
+
+.animate-screen-on {
+  animation: ipod-screen-on 0.4s ease-out both;
+}
+
+@keyframes album-art-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-album-art-in {
+  animation: album-art-in 0.5s cubic-bezier(0.34, 1.1, 0.64, 1) both;
+}
+
+/* iPod body polish effect */
+.ipod-gloss::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(160deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0) 50%);
+  pointer-events: none;
+}
+
+.ipod-wheel-button {
+  transition: filter 0.1s ease;
+  cursor: pointer;
+}
+
+.ipod-wheel-button:hover {
+  filter: brightness(0.92);
+}
+
+.ipod-wheel-button:active {
+  filter: brightness(0.82);
+}
+
+/* Scrolling text for song title */
+.ticker-wrapper {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(-5deg); }
+  50% { transform: translateY(-18px) rotate(5deg); }
+}
+@keyframes float2 {
+  0%, 100% { transform: translateY(0) rotate(8deg) scale(0.9); }
+  50% { transform: translateY(-22px) rotate(-8deg) scale(1.05); }
+}
+@keyframes float3 {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(15deg); }
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.7); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+@keyframes ipod-bounce {
+  0%, 100% { transform: translateY(0) rotate(-1.5deg); }
+  50% { transform: translateY(-8px) rotate(1.5deg); }
+}
+@keyframes rainbow-glow {
+  0% { box-shadow: 0 0 20px 4px hsla(340,90%,70%,0.35), 0 20px 60px rgba(0,0,0,0.18); }
+  25% { box-shadow: 0 0 20px 4px hsla(280,80%,70%,0.35), 0 20px 60px rgba(0,0,0,0.18); }
+  50% { box-shadow: 0 0 20px 4px hsla(200,80%,70%,0.35), 0 20px 60px rgba(0,0,0,0.18); }
+  75% { box-shadow: 0 0 20px 4px hsla(140,70%,60%,0.35), 0 20px 60px rgba(0,0,0,0.18); }
+  100% { box-shadow: 0 0 20px 4px hsla(340,90%,70%,0.35), 0 20px 60px rgba(0,0,0,0.18); }
+}
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-float2 { animation: float2 5.5s ease-in-out infinite; }
+.animate-float3 { animation: float3 3.8s ease-in-out infinite; }
+.animate-twinkle { animation: twinkle 2s ease-in-out infinite; }
+.animate-ipod-bounce { animation: ipod-bounce 3.5s ease-in-out infinite; }
+.animate-rainbow-glow { animation: rainbow-glow 4s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-spin-slow,
+  .animate-ticker,
+  .animate-float,
+  .animate-float2,
+  .animate-float3,
+  .animate-twinkle,
+  .animate-ipod-bounce,
+  .animate-rainbow-glow { animation: none; }
+}
