@@ -1,3 +1,4 @@
+import { useDroppable } from '@dnd-kit/core'
 import type { ItunesTrack } from '../hooks/useItunesSearch'
 import { getArtworkUrl } from '../hooks/useItunesSearch'
 
@@ -13,12 +14,30 @@ interface DiscmanProps {
 
 export function Discman({ track, isPlaying, progress, onPlayPause, onPrev, onNext, onStop }: DiscmanProps) {
   const artworkUrl = track ? getArtworkUrl(track.artworkUrl100, 300) : null
+  const { setNodeRef, isOver } = useDroppable({ id: 'discman' })
 
   return (
     <div
+      ref={setNodeRef}
       className="relative select-none"
       style={{ width: 240, fontFamily: 'var(--font-mono)' }}
     >
+      {/* Drop hint */}
+      {isOver && (
+        <div
+          style={{
+            position: 'absolute',
+            inset: 0,
+            borderRadius: '50%',
+            border: '3px dashed hsl(280 70% 65%)',
+            background: 'hsla(280,70%,65%,0.1)',
+            zIndex: 20,
+            pointerEvents: 'none',
+            animation: 'twinkle 0.8s ease-in-out infinite',
+          }}
+        />
+      )}
+
       {/* Main body — round disc player shape */}
       <div
         className="relative rounded-[50%] ipod-gloss"
@@ -26,13 +45,10 @@ export function Discman({ track, isPlaying, progress, onPlayPause, onPrev, onNex
           width: 240,
           height: 240,
           background: 'linear-gradient(145deg, hsl(280 40% 96%) 0%, hsl(260 30% 88%) 60%, hsl(240 25% 82%) 100%)',
-          boxShadow: `
-            0 0 0 2px hsl(280 50% 84%),
-            0 20px 60px rgba(140,80,200,0.25),
-            0 6px 20px rgba(0,0,0,0.12),
-            inset 0 2px 0 rgba(255,255,255,0.9),
-            inset 0 -2px 0 rgba(0,0,0,0.06)
-          `,
+          boxShadow: isOver
+            ? `0 0 0 3px hsl(280 70% 65%), 0 20px 60px rgba(140,80,200,0.45), 0 6px 20px rgba(0,0,0,0.12), inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -2px 0 rgba(0,0,0,0.06)`
+            : `0 0 0 2px hsl(280 50% 84%), 0 20px 60px rgba(140,80,200,0.25), 0 6px 20px rgba(0,0,0,0.12), inset 0 2px 0 rgba(255,255,255,0.9), inset 0 -2px 0 rgba(0,0,0,0.06)`,
+          transition: 'box-shadow 0.2s ease',
         }}
       >
         {/* Lid hinge line */}

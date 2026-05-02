@@ -1,6 +1,9 @@
 import { useState, useEffect, useRef } from 'react'
+import { DndContext, DragOverlay, PointerSensor, useSensor, useSensors } from '@dnd-kit/core'
+import type { DragEndEvent } from '@dnd-kit/core'
 import { IpodClassic } from './components/IpodClassic'
 import { Discman } from './components/Discman'
+import { CdShelf } from './components/CdShelf'
 import { SearchBar } from './components/SearchBar'
 import { useItunesSearch } from './hooks/useItunesSearch'
 import { useAudioPlayer } from './hooks/useAudioPlayer'
@@ -58,10 +61,32 @@ export default function App() {
   const [historyIndex, setHistoryIndex] = useState(-1)
   const [activePlayer, setActivePlayer] = useState(0)
   const scrollContainerRef = useRef<HTMLDivElement>(null)
+  const [draggedTrack, setDraggedTrack] = useState<ItunesTrack | null>(null)
 
   const { results, isLoading, search, clear } = useItunesSearch()
   const audio = useAudioPlayer()
   const prevTrackIdRef = useRef<number | null>(null)
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } })
+  )
+
+  const handleDragEnd = (event: DragEndEvent) => {
+    setDraggedTrack(null)
+    const { over, active } = event
+    if (over?.id === 'discman') {
+      const track = active.data.current?.track as ItunesTrack | undefined
+      if (track) {
+        // Scroll to Discman player if not already there
+        scrollToPlayer(1)
+        handleSelect(track)
+      }
+    }
+  }
+
+  const handleDragStart = (event: any) => {
+    setDraggedTrack(event.active.data.current?.track ?? null)
+  }
 
   useEffect(() => {
     if (query.trim()) search(query)
@@ -147,6 +172,7 @@ export default function App() {
   }
 
   return (
+    <DndContext sensors={sensors} onDragEnd={handleDragEnd} onDragStart={handleDragStart}>
     <div
       className="min-h-screen flex flex-col items-center justify-center px-4 py-12 relative"
       style={{
@@ -254,8 +280,16 @@ export default function App() {
                   />
                 </div>
                 <p className="text-xs text-center" style={{ color: 'hsl(280 20% 55%)', fontFamily: 'var(--font-mono)' }}>
-                  {currentTrack ? '💿 disc spinning...' : '🔍 search to start'}
+                  {currentTrack ? '💿 disc spinning...' : '🔍 search a song first'}
                 </p>
+
+                {/* CD Shelf */}
+                {searchHistory.length > 0 && (
+                  <CdShelf
+                    tracks={searchHistory}
+                    activeTrackId={currentTrack?.trackId ?? null}
+                  />
+                )}
               </div>
             </div>
 
@@ -403,6 +437,22 @@ export default function App() {
           </div>
         </div>
 
+      {/* Drag overlay — ghost of the CD case being dragged */}
+      <DragOverlay dropAnimation={null}>
+        {draggedTrack ? (
+          <div style={{ opacity: 0.92, transform: 'rotate(4deg) scale(1.1)', cursor: 'grabbing', position: 'relative', width: 52, height: 52 }}>
+            <div style={{ width: 52, height: 52, borderRadius: 3, overflow: 'hidden', boxShadow: '0 16px 40px rgba(0,0,0,0.4)', border: '1px solid rgba(255,255,255,0.3)', position: 'relative' }}>
+              <img
+                src={draggedTrack.artworkUrl100.replace('100x100bb', '80x80bb')}
+                alt={draggedTrack.trackName}
+                style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+              />
+              <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(160deg, rgba(255,255,255,0.22) 0%, transparent 55%)', pointerEvents: 'none' }} />
+            </div>
+          </div>
+        ) : null}
+      </DragOverlay>
+
         {/* Footer */}
         <p
           className="mt-16 text-xs text-center"
@@ -412,5 +462,6 @@ export default function App() {
         </p>
       </div>
     </div>
+    </DndContext>
   )
 }
